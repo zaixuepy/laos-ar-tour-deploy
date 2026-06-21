@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0D6B4E">
+  <title>探索老挝 AR - Explore Laos AR</title>
+  <meta name="description" content="AR奇遇，指尖上的老挝。通过增强现实技术探索老挝的壮丽山河与千年文化。">
+  <!-- 优化字体加载 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script defer src="./assets/libs/lucide.min.js"></script>
+  <!-- 3D Model Viewer - 延迟加载 -->
+  <script type="module" defer src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+<body>
+  <!-- Loading -->
+  <div class="loading-overlay" id="loading">
+    <div class="loading-spinner"></div>
+    <div class="loading-text" data-i18n="loading">探索老挝 AR</div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar pattern-border" id="navbar">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#" onclick="switchPage('home')">
+        <div class="nav-logo-icon">
+          <img class="nav-logo-img" src="./assets/images/logo.png" alt="Explore Laos AR Logo" loading="eager">
+        </div>
+        <div class="nav-logo-text">
+          <span class="cn" data-i18n="logo_cn">探索老挝 AR</span>
+          <span class="en">Explore Laos AR</span>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" class="active" onclick="switchPage('home')" data-i18n="nav_home">首页</a></li>
+        <li><a href="#" onclick="switchPage('ar-service')" data-i18n="nav_ar">AR全景服务</a></li>
+        <li><a href="#" onclick="switchPage('home', 'destinations')" data-i18n="nav_dest">热门目的地</a></li>
+        <li><a href="#" onclick="switchPage('home', 'itinerary')" data-i18n="nav_itin">精选行程推荐</a></li>
+        <li><a href="#" onclick="switchPage('home', 'guides')" data-i18n="nav_guides">攻略与资讯</a></li>
+        <li><a href="#" onclick="switchPage('home', 'about')" data-i18n="nav_about">关于我们</a></li>
+        <li><a href="#" onclick="switchPage('aigc')" data-i18n="nav_aigc">AIGC创作</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="lang-btn" id="langBtn" onclick="toggleLang()" title="切换语言 / Switch Language">
+          <i data-lucide="globe" style="width:16px;height:16px;"></i>
+          <span id="langLabel">CN</span>
+        </button>
+        <a class="nav-cta" href="#" onclick="switchPage('aigc')" data-i18n="nav_cta"><i data-lucide="wand-sparkles" style="width:16px;height:16px;margin-right:6px;"></i><span data-i18n="nav_aigc_cta"></span>AIGC体验</span></a>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== HOME PAGE ==================== -->
+  <div id="page-home" class="page-section active">
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero-bg">
+        <img src="./assets/images/vangvieng-river.jpg" alt="Vang Vieng Landscape" loading="eager">
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span data-i18n="hero_badge">增强现实文旅体验</span>
+        </div>
+        <h1 class="hero-title">
+          <span data-i18n="hero_title1">探索</span> <span class="highlight" data-i18n="hero_title2">老挝</span>
+        </h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">AR奇遇，指尖上的老挝</p>
+        <p class="hero-desc" data-i18n="hero_desc">通过增强现实技术，让老挝的壮丽山河与千年文化在您的指尖重获新生。开启一段穿越时空的文化之旅。</p>
+        <div class="hero-btns">
+          <a class="btn-primary" href="#" onclick="switchPage('ar-service')">
+            <i data-lucide="smartphone" style="width:18px;height:18px;"></i> <span data-i18n="hero_btn1">体验AR全景</span>
+          </a>
+          <a class="btn-outline" href="#" onclick="switchPage('aigc')">
+            <i data-lucide="wand-sparkles" style="width:18px;height:18px;"></i> <span data-i18n="hero_btn2">AIGC体验</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-scroll" onclick="scrollToSection('services')">
+        <span data-i18n="hero_scroll">向下滚动</span>
+        <span class="arrow">↓</span>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="text-center fade-in">
+          <div class="section-label">Our Services</div>
+          <h2 class="section-title" data-i18n="svc_title">一站式文旅服务</h2>
+          <p class="section-desc" data-i18n="svc_desc">从AR智慧导览到地道美食推荐，为您打造全方位的老挝旅行体验</p>
+        </div>
+        <div class="services-grid fade-in">
+          <div class="service-card" onclick="scrollToSection('ar-experience')">
+            <div class="service-icon"><i data-lucide="scan-eye" style="width:24px;height:24px;"></i></div>
+            <h3 data-i18n="svc_ar">AR景点</h3>
+            <p data-i18n="svc_ar_desc">增强现实导览</p>
+          </div>
+          <div class="service-card" onclick="scrollToSection('guides')">
+            <div class="service-icon"><i data-lucide="utensils" style="width:24px;height:24px;"></i></div>
+            <h3 data-i18n="svc_food">老挝美食</h3>
+            <p data-i18n="svc_food_desc">地道风味推荐</p>
+          </div>
+          <div class="service-card" onclick="scrollToSection('destinations')">
+            <div class="service-icon"><i data-lucide="landmark" style="width:24px;height:24px;"></i></div>
+            <h3 data-i18n="svc_culture">文化遗产</h3>
+            <p data-i18n="svc_culture_desc">世界遗产探索</p>
+          </div>
+          <div class="service-card" onclick="openWeChatModalFromElement(this, 'service'); return false;" data-service-key="hotel">
+            <div class="service-icon"><i data-lucide="bed-double" style="width:24px;height:24px;"></i></div>
+            <h3 data-i18n="svc_hotel">酒店住宿</h3>
+            <p data-i18n="svc_hotel_desc">精选住宿体验</p>
+          </div>
+          <div class="service-card" onclick="openWeChatModalFromElement(this, 'service'); return false;" data-service-key="ticket">
+            <div class="service-icon"><i data-lucide="ticket" style="width:24px;height:24px;"></i></div>
+            <h3 data-i18n="svc_ticket">景区门票</h3>
+            <p data-i18n="svc_ticket_desc">便捷购票服务</p>
+          </div>
+          <div class="service-card" onclick="openWeChatModalFromElement(this, 'service'); return false;" data-service-key="show">
+            <div class="service-icon"><i data-lucide="theater" style="width:24px;height:24px;"></i></div>
+            <h3 data-i18n="svc_show">特色演出</h3>
+            <p data-i18n="svc_show_desc">传统文化表演</p>
+          </div>
+          <div class="service-card" onclick="openWeChatModalFromElement(this, 'service'); return false;" data-service-key="guide">
+            <div class="service-icon"><i data-lucide="compass" style="width:24px;height:24px;"></i></div>
+            <h3 data-i18n="svc_guide">导游导览</h3>
+            <p data-i18n="svc_guide_desc">专业向导服务</p>
+          </div>
+          <div class="service-card" onclick="openWeChatModalFromElement(this, 'service'); return false;" data-service-key="souvenir">
+            <div class="service-icon"><i data-lucide="gift" style="width:24px;height:24px;"></i></div>
+            <h3 data-i18n="svc_souvenir">文创特产</h3>
+            <p data-i18n="svc_souvenir_desc">手工艺品精选</p>
+          </div>
+        </div>
+
+        <!-- Promo Banners -->
+        <div class="promo-banners fade-in">
+          <div class="promo-banner" onclick="openWeChatModalFromElement(this, 'service'); return false;" data-service-key="ticket">
+            <div class="promo-left">
+              <div class="promo-icon"><i data-lucide="ticket" style="width:22px;height:22px;"></i></div>
+              <div class="promo-text">
+                <div class="label" data-i18n="promo_label1">限时特惠</div>
+                <h4 data-i18n="promo_title1">AR门票套餐 · 畅游老挝</h4>
+                <p data-i18n="promo_desc1">购买AR增强导览门票，解锁全部景点AR体验</p>
+              </div>
+            </div>
+            <span class="promo-arrow"><i data-lucide="arrow-right" style="width:20px;height:20px;"></i></span>
+          </div>
+          <div class="promo-banner green" onclick="scrollToSection('itinerary')">
+            <div class="promo-left">
+              <div class="promo-icon"><i data-lucide="compass" style="width:22px;height:22px;"></i></div>
+              <div class="promo-text">
+                <h4 data-i18n="promo_title2">精选行程推荐</h4>
+                <p data-i18n="promo_desc2">旅行专家精心策划</p>
+              </div>
+            </div>
+            <span class="promo-arrow"><i data-lucide="arrow-right" style="width:20px;height:20px;"></i></span>
+          </div>
+          <div class="promo-banner gold" onclick="switchPage('home','guides')">
+            <div class="promo-left">
+              <div class="promo-icon"><i data-lucide="calendar-days" style="width:22px;height:22px;"></i></div>
+              <div class="promo-text">
+                <h4 data-i18n="promo_title3">活动日历</h4>
+                <p data-i18n="promo_desc3">节庆活动 · 文化体验</p>
+              </div>
+            </div>
+            <span class="promo-arrow"><i data-lucide="arrow-right" style="width:20px;height:20px;"></i></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nearby Scenic -->
+    <section class="nearby" id="nearby">
+      <div class="container">
+        <div class="nearby-header fade-in">
+          <h2 data-i18n="nearby_title">重点景区</h2>
+          <button class="view-all-btn" onclick="switchPage('home','destinations')" data-i18n="nearby_viewall">查看全部 →</button>
+        </div>
+        <div class="nearby-scroll fade-in">
+          <div class="nearby-card" onclick="openWeChatModalFromElement(this, 'nearby'); return false;" data-nearby-name="光西瀑布" data-adventure="3">
+            <img src="./assets/images/kuangsi-falls2.jpg" alt="Kuang Si Falls" loading="lazy">
+            <div class="overlay">
+              <span class="dot-indicator"></span>
+              <span class="adv-badge"></span>
+              <h4 data-i18n="nearby_1">光西瀑布</h4>
+            </div>
+            <button class="fav-btn fav-btn--on-media" type="button" aria-label="收藏" data-fav-id="nearby_1" data-fav-name-zh="光西瀑布" data-fav-name-en="Kuang Si Falls" onclick="toggleFavoriteFromEl(this, event); return false;">
+              <i data-lucide="heart" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+          <div class="nearby-card" onclick="openWeChatModalFromElement(this, 'nearby'); return false;" data-nearby-name="凯旋门" data-adventure="2">
+            <img src="./assets/images/vientiane-patuxai.jpg" alt="Patuxai" loading="lazy">
+            <div class="overlay">
+              <span class="dot-indicator"></span>
+              <span class="adv-badge"></span>
+              <h4 data-i18n="nearby_2">凯旋门</h4>
+            </div>
+            <button class="fav-btn fav-btn--on-media" type="button" aria-label="收藏" data-fav-id="nearby_2" data-fav-name-zh="凯旋门" data-fav-name-en="Patuxai" onclick="toggleFavoriteFromEl(this, event); return false;">
+              <i data-lucide="heart" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+          <div class="nearby-card" onclick="openWeChatModalFromElement(this, 'nearby'); return false;" data-nearby-name="蓝色泻湖" data-adventure="4">
+            <img src="./assets/images/blue-lagoon.jpg" alt="Blue Lagoon" loading="lazy">
+            <div class="overlay">
+              <span class="dot-indicator"></span>
+              <span class="adv-badge"></span>
+              <h4 data-i18n="nearby_3">蓝色泻湖</h4>
+            </div>
+            <button class="fav-btn fav-btn--on-media" type="button" aria-label="收藏" data-fav-id="nearby_3" data-fav-name-zh="蓝色泻湖" data-fav-name-en="Blue Lagoon" onclick="toggleFavoriteFromEl(this, event); return false;">
+              <i data-lucide="heart" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+          <div class="nearby-card" onclick="openWeChatModalFromElement(this, 'nearby'); return false;" data-nearby-name="湄公河日落" data-adventure="2">
+            <img src="./assets/images/mekong-sunset.jpg" alt="Mekong Sunset" loading="lazy">
+            <div class="overlay">
+              <span class="dot-indicator"></span>
+              <span class="adv-badge"></span>
+              <h4 data-i18n="nearby_4">湄公河日落</h4>
+            </div>
+            <button class="fav-btn fav-btn--on-media" type="button" aria-label="收藏" data-fav-id="nearby_4" data-fav-name-zh="湄公河日落" data-fav-name-en="Mekong Sunset" onclick="toggleFavoriteFromEl(this, event); return false;">
+              <i data-lucide="heart" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+          <div class="nearby-card" onclick="openWeChatModalFromElement(this, 'nearby'); return false;" data-nearby-name="达泛瀑布" data-adventure="4">
+            <img src="./assets/images/vangvieng-landscape.jpg" alt="Tad Fane Falls" loading="lazy">
+            <div class="overlay">
+              <span class="dot-indicator"></span>
+              <span class="adv-badge"></span>
+              <h4 data-i18n="nearby_5">达泛瀑布</h4>
+            </div>
+            <button class="fav-btn fav-btn--on-media" type="button" aria-label="收藏" data-fav-id="nearby_5" data-fav-name-zh="达泛瀑布" data-fav-name-en="Tad Fane Falls" onclick="toggleFavoriteFromEl(this, event); return false;">
+              <i data-lucide="heart" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+          <div class="nearby-card" onclick="openWeChatModalFromElement(this, 'nearby'); return false;" data-nearby-name="夜市" data-adventure="2">
+            <img src="./assets/images/night-market.jpg" alt="Night Market" loading="lazy">
+            <div class="overlay">
+              <span class="dot-indicator"></span>
+              <span class="adv-badge"></span>
+              <h4 data-i18n="nearby_6">夜市</h4>
+            </div>
+            <button class="fav-btn fav-btn--on-media" type="button" aria-label="收藏" data-fav-id="nearby_6" data-fav-name-zh="夜市" data-fav-name-en="Night Market" onclick="toggleFavoriteFromEl(this, event); return false;">
+              <i data-lucide="heart" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AR Experience -->
+    <section class="ar-experience" id="ar-experience">
+      <div class="container">
+        <div class="text-center fade-in">
+          <div class="section-label">Core Technology</div>
+          <h2 class="section-title" data-i18n="ar_title">AR增强现实体验</h2>
+          <p class="section-desc" data-i18n="ar_desc">将前沿的增强现实技术与老挝丰富的历史文化遗产完美融合，为游客带来前所未有的沉浸式文旅体验</p>
+        </div>
+        <div class="ar-content">
+          <div class="ar-phone fade-in-left">
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <img src="./assets/images/vientiane-patuxai.jpg" alt="AR Demo">
+                <div class="ar-tag tag1"><i data-lucide="map-pin" style="width:12px;height:12px;"></i> 凯旋门 · AD 1969</div>
+                <div class="ar-tag tag2"><i data-lucide="map-pin" style="width:12px;height:12px;"></i> AD 1566</div>
+              </div>
+            </div>
+          </div>
+          <div class="ar-features fade-in-right">
+            <h2 data-i18n="ar_feat_title">指向古迹，<br>重温历史的辉煌</h2>
+            <p class="subtitle" data-i18n="ar_feat_desc">只需将手机对准老挝的历史古迹，AR技术将即刻为您呈现丰富的历史信息、3D建筑重建和沉浸式的文化故事。</p>
+            <div class="feature-list">
+              <div class="feature-item">
+                <div class="feature-icon"><i data-lucide="scan-eye" style="width:20px;height:20px;"></i></div>
+                <div class="feature-text">
+                  <h4 data-i18n="ar_f1_title">实景 AR识别</h4>
+                  <p data-i18n="ar_f1_desc">对准古迹，即刻呈现历史信息与3D重建画面</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"><i data-lucide="map-pin" style="width:20px;height:20px;"></i></div>
+                <div class="feature-text">
+                  <h4 data-i18n="ar_f2_title">智能导览</h4>
+                  <p data-i18n="ar_f2_desc">基于GPS定位的AR兴趣点推送，不错过任何精彩</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"><i data-lucide="clock" style="width:20px;height:20px;"></i></div>
+                <div class="feature-text">
+                  <h4 data-i18n="ar_f3_title">折叠时空</h4>
+                  <p data-i18n="ar_f3_desc">AR还原千年前的王朝盛景，沉浸式历史体验</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon"><i data-lucide="languages" style="width:20px;height:20px;"></i></div>
+                <div class="feature-text">
+                  <h4 data-i18n="ar_f4_title">多语言支持</h4>
+                  <p data-i18n="ar_f4_desc">支持中、英、老、泰等多语言AR解说</p>
+                </div>
+              </div>
+            </div>
+            <div class="ar-stats">
+              <div class="stat-card">
+                <div class="number">50<sup>+</sup></div>
+                <div class="label" data-i18n="ar_stat1">AR景点覆盖</div>
+              </div>
+              <div class="stat-card">
+                <div class="number">4</div>
+                <div class="label" data-i18n="ar_stat2">语言支持</div>
+              </div>
+              <div class="stat-card">
+                <div class="number">30<sup>+</sup></div>
+                <div class="label" data-i18n="ar_stat3">历史故事</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Adventure Index Quiz -->
+    <div class="container">
+      <div class="adventure-quiz-section fade-in" id="adventure-quiz-section">
+        <h3 data-i18n="adv_quiz_title">测测你的冒险指数</h3>
+        <p data-i18n="adv_quiz_desc">3道题，快速了解你的旅行风格</p>
+        <button class="adv-quiz-btn" id="advQuizStartBtn" onclick="openAdventureQuiz()" data-i18n="adv_quiz_start">开始测试</button>
+        <div class="adv-quiz-result" id="advQuizResult" style="display:none;">
+          <div class="adv-quiz-level" id="advQuizLevel"></div>
+          <p class="adv-quiz-desc" id="advQuizDesc"></p>
+          <button class="adv-quiz-btn adv-quiz-retry" onclick="resetAdventureQuiz()" data-i18n="adv_quiz_retry">再测一次</button>
+        </div>
+      </div>
+      <!-- Adventure Index -->
+      <div class="adventure-section fade-in">
+        <h3 data-i18n="adv_title">冒险指数决策工具</h3>
+        <p data-i18n="adv_desc">为每个景点选择冒险等级，累计冒险心兑换线下礼品</p>
+        <div class="adventure-grid" id="adventureGrid"></div>
+        <div class="adventure-counter">
+          <div class="hearts" id="adventureHearts">♥♥♥♥♥</div>
+          <div class="count" data-i18n="adv_collected">已收集: <span id="heartCount">0</span> / 28</div>
+          <div class="target" data-i18n="adv_target">集满28颗冒险心可兑换老挝咖啡一杯</div>
+        </div>
+        <div class="coffee-reward" id="coffeeReward" style="display:none;">
+          <div class="coffee-icon">☕</div>
+          <p data-i18n="adv_reward">恭喜！您已集满 <span class="highlight">28颗冒险心</span>，可兑换老挝咖啡一杯！</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Destinations -->
+    <section class="destinations" id="destinations">
+      <div class="container">
+        <div class="text-center fade-in">
+          <div class="section-label">Popular Destinations</div>
+          <h2 class="section-title" data-i18n="dest_title">热门目的地</h2>
+          <p class="section-desc" data-i18n="dest_desc">探索老挝最令人心动的旅游胜地，每一处都配备了AR增强现实导览</p>
+        </div>
+        <div class="dest-grid fade-in">
+          <div class="dest-card" data-adventure="2">
+            <div class="dest-card-img">
+              <img src="./assets/images/luangprabang.jpg" alt="Luang Prabang" loading="lazy">
+              <span class="dest-badge">● 18 项AR体验</span>
+              <span class="dest-adv-badge"></span>
+              <button class="fav-btn" type="button" aria-label="收藏" data-fav-id="dest_lpb" data-fav-name-zh="琅勃拉邦" data-fav-name-en="Luang Prabang" onclick="toggleFavoriteFromEl(this, event); return false;">
+                <i data-lucide="heart" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+            <div class="dest-card-body">
+              <h3 data-i18n="dest_lpb">琅勃拉邦</h3>
+              <div class="en-name">Luang Prabang</div>
+              <p data-i18n="dest_lpb_desc">世界文化遗产古城，美食与湄公河交汇的宁静之地</p>
+              <div class="dest-tags">
+                <span class="dest-tag" data-i18n="dest_lpb_t1">世界遗产</span>
+                <span class="dest-tag" data-i18n="dest_lpb_t2">古城</span>
+                <span class="dest-tag" data-i18n="dest_lpb_t3">美食</span>
+              </div>
+              <div class="dest-rating">
+                <div><span class="stars">★★★★★</span><span class="score">4.9</span></div>
+                <a class="more" href="#" onclick="openWeChatModalFromElement(this, 'destination'); return false;" data-i18n="dest_more">了解更多 →</a>
+              </div>
+            </div>
+          </div>
+          <div class="dest-card" data-adventure="2">
+            <div class="dest-card-img">
+              <img src="./assets/images/vientiane-patuxai.jpg" alt="Vientiane" loading="lazy">
+              <span class="dest-badge">● 15 项AR体验</span>
+              <span class="dest-adv-badge"></span>
+              <button class="fav-btn" type="button" aria-label="收藏" data-fav-id="dest_vte" data-fav-name-zh="万象" data-fav-name-en="Vientiane" onclick="toggleFavoriteFromEl(this, event); return false;">
+                <i data-lucide="heart" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+            <div class="dest-card-body">
+              <h3 data-i18n="dest_vte">万象</h3>
+              <div class="en-name">Vientiane</div>
+              <p data-i18n="dest_vte_desc">老挝首都，凯旋门与多元城市风貌交织的东南亚明珠</p>
+              <div class="dest-tags">
+                <span class="dest-tag" data-i18n="dest_vte_t1">首都</span>
+                <span class="dest-tag" data-i18n="dest_vte_t2">凯旋门</span>
+              </div>
+              <div class="dest-rating">
+                <div><span class="stars">★★★★★</span><span class="score">4.7</span></div>
+                <a class="more" href="#" onclick="openWeChatModalFromElement(this, 'destination'); return false;" data-i18n="dest_more">了解更多 →</a>
+              </div>
+            </div>
+          </div>
+          <div class="dest-card" data-adventure="4">
+            <div class="dest-card-img">
+              <img src="./assets/images/vangvieng-hero.jpg" alt="Vang Vieng" loading="lazy">
+              <span class="dest-badge">● 12 项AR体验</span>
+              <span class="dest-adv-badge"></span>
+              <button class="fav-btn" type="button" aria-label="收藏" data-fav-id="dest_vvg" data-fav-name-zh="万荣" data-fav-name-en="Vang Vieng" onclick="toggleFavoriteFromEl(this, event); return false;">
+                <i data-lucide="heart" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+            <div class="dest-card-body">
+              <h3 data-i18n="dest_vvg">万荣</h3>
+              <div class="en-name">Vang Vieng</div>
+              <p data-i18n="dest_vvg_desc">喀斯特地貌与南松河的完美邂逅，热气球、蓝色泻湖与户外探险天堂</p>
+              <div class="dest-tags">
+                <span class="dest-tag" data-i18n="dest_vvg_t1">自然风光</span>
+                <span class="dest-tag" data-i18n="dest_vvg_t2">探险</span>
+                <span class="dest-tag" data-i18n="dest_vvg_t3">蓝色泻湖</span>
+              </div>
+              <div class="dest-rating">
+                <div><span class="stars">★★★★★</span><span class="score">4.8</span></div>
+                <a class="more" href="#" onclick="openWeChatModalFromElement(this, 'destination'); return false;" data-i18n="dest_more">了解更多 →</a>
+              </div>
+            </div>
+          </div>
+          <div class="dest-card" data-adventure="2">
+            <div class="dest-card-img">
+              <img src="./assets/images/mekong-sunset.jpg" alt="4000 Islands" loading="lazy">
+              <span class="dest-badge">● 10 项AR体验</span>
+              <span class="dest-adv-badge"></span>
+              <button class="fav-btn" type="button" aria-label="收藏" data-fav-id="dest_cps" data-fav-name-zh="四千美岛" data-fav-name-en="4000 Islands" onclick="toggleFavoriteFromEl(this, event); return false;">
+                <i data-lucide="heart" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+            <div class="dest-card-body">
+              <h3 data-i18n="dest_cps">占巴塞</h3>
+              <div class="en-name"> Champasak</div>
+              <p data-i18n="dest_cps_desc">湄公河上的千岛群，适合骑行、观鸟与休闲放空</p>
+              <div class="dest-tags">
+                <span class="dest-tag" data-i18n="dest_cps_t1">骑行</span>
+                <span class="dest-tag" data-i18n="dest_cps_t2">观鸟</span>
+                <span class="dest-tag" data-i18n="dest_cps_t3">休闲</span>
+              </div>
+              <div class="dest-rating">
+                <div><span class="stars">★★★★☆</span><span class="score">4.6</span></div>
+                <a class="more" href="#" onclick="openWeChatModalFromElement(this, 'destination'); return false;" data-i18n="dest_more">了解更多 →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Itinerary -->
+    <section class="itinerary" id="itinerary">
+      <div class="container">
+        <div class="text-center fade-in">
+          <div class="section-label">Recommended Itineraries</div>
+          <h2 class="section-title" data-i18n="itin_title">精选行程推荐</h2>
+          <p class="section-desc" data-i18n="itin_desc">由资深旅行专家精心策划，每条路线均配备AR增强现实导览</p>
+        </div>
+        <div class="itin-grid fade-in">
+          <div class="itin-card" data-adventure="3">
+            <div class="itin-card-img">
+              <img src="./assets/images/luangprabang-mekong.jpg" alt="7 Day Tour" loading="lazy">
+              <span class="tag" data-i18n="itin_tag1">最受欢迎</span>
+              <span class="itin-adv-badge"></span>
+              <span class="duration"><i data-lucide="clock" style="width:14px;height:14px;"></i> <span data-i18n="itin_dur1">7天6晚</span></span>
+              <span class="price">¥4,980<span style="font-size:0.7rem" data-i18n="itin_from">起</span></span>
+            </div>
+            <div class="itin-card-body">
+              <h3 data-i18n="itin_name1">七日世界遗产深度游</h3>
+              <div class="route"><i data-lucide="route" style="width:14px;height:14px;color:var(--emerald);"></i> <span data-i18n="itin_route1">琅勃拉邦 → 万象 → 四千美岛</span></div>
+              <ul>
+                <li data-i18n="itin_h1_1">琅勃拉邦清晨烹饪体验</li>
+                <li data-i18n="itin_h1_2">凯旋门AR历史重现</li>
+                <li data-i18n="itin_h1_3">四千美岛慢旅行与骑行</li>
+                <li data-i18n="itin_h1_4">湄公河日落游船</li>
+              </ul>
+              <button class="btn-detail" onclick="openWeChatModalFromElement(this, 'itinerary')" data-i18n="itin_detail">查看详情</button>
+            </div>
+          </div>
+          <div class="itin-card" data-adventure="2">
+            <div class="itin-card-img">
+              <img src="./assets/images/vientiane-patuxai.jpg" alt="3 Day Tour" loading="lazy">
+              <span class="tag green" data-i18n="itin_tag2">短途精选</span>
+              <span class="itin-adv-badge"></span>
+              <span class="duration"><i data-lucide="clock" style="width:14px;height:14px;"></i> <span data-i18n="itin_dur2">3天2晚</span></span>
+              <span class="price">¥1,980<span style="font-size:0.7rem" data-i18n="itin_from">起</span></span>
+            </div>
+            <div class="itin-card-body">
+              <h3 data-i18n="itin_name2">三日万象休闲之旅</h3>
+              <div class="route"><i data-lucide="route" style="width:14px;height:14px;color:var(--emerald);"></i> <span data-i18n="itin_route2">万象市区深度体验</span></div>
+              <ul>
+                <li data-i18n="itin_h2_1">凯旋门AR导览</li>
+                <li data-i18n="itin_h2_2">老挝国家博物馆</li>
+                <li data-i18n="itin_h2_3">万象夜市美食探索</li>
+                <li data-i18n="itin_h2_4">湄公河畔日落漫步</li>
+              </ul>
+              <button class="btn-detail" onclick="openWeChatModalFromElement(this, 'itinerary')" data-i18n="itin_detail">查看详情</button>
+            </div>
+          </div>
+          <div class="itin-card" data-adventure="4">
+            <div class="itin-card-img">
+              <img src="./assets/images/vangvieng-balloons.jpg" alt="5 Day Tour" loading="lazy">
+              <span class="tag gold" data-i18n="itin_tag3">户外探险</span>
+              <span class="itin-adv-badge"></span>
+              <span class="duration"><i data-lucide="clock" style="width:14px;height:14px;"></i> <span data-i18n="itin_dur3">5天4晚</span></span>
+              <span class="price">¥3,580<span style="font-size:0.7rem" data-i18n="itin_from">起</span></span>
+            </div>
+            <div class="itin-card-body">
+              <h3 data-i18n="itin_name3">五日自然探险之旅</h3>
+              <div class="route"><i data-lucide="route" style="width:14px;height:14px;color:var(--emerald);"></i> <span data-i18n="itin_route3">万荣 → 琅勃拉邦</span></div>
+              <ul>
+                <li data-i18n="itin_h3_1">万荣蓝色泻湖探秘</li>
+                <li data-i18n="itin_h3_2">热气球俯瞰喀斯特地貌</li>
+                <li data-i18n="itin_h3_3">光西瀑布丛林徒步</li>
+                <li data-i18n="itin_h3_4">传统手工艺体验</li>
+              </ul>
+              <button class="btn-detail" onclick="openWeChatModalFromElement(this, 'itinerary')" data-i18n="itin_detail">查看详情</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Route Generator -->
+        <div class="route-generator fade-in">
+          <h3 data-i18n="gen_title">路线生成器</h3>
+          <p data-i18n="gen_desc">点击按钮，为您随机生成一条精彩路线</p>
+          <button class="generate-btn" onclick="generateRoute()" data-i18n="gen_btn">随机生成路线</button>
+          <div class="favorites-summary" id="favoritesSummary"></div>
+          <div class="generated-route" id="generatedRoute"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guides -->
+    <section class="guides" id="guides">
+      <div class="container">
+        <div class="text-center fade-in">
+          <div class="section-label">Travel Guides</div>
+          <h2 class="section-title" data-i18n="guide_title">攻略与资讯</h2>
+        </div>
+        <div class="guide-tabs fade-in">
+          <button class="guide-tab active" onclick="switchGuideTab('guide')" data-i18n="guide_tab1">攻略</button>
+          <button class="guide-tab" onclick="switchGuideTab('news')" data-i18n="guide_tab2">资讯</button>
+        </div>
+        <div class="guide-grid fade-in" id="guideGrid"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="text-center fade-in">
+          <div class="section-label">About Us</div>
+          <h2 class="section-title" data-i18n="about_title">用科技重新定义文旅体验</h2>
+        </div>
+        <div class="about-vision fade-in">
+          <p data-i18n="about_p1">「探索老挝AR」致力于将前沿的增强现实技术与老挝深厚的历史文化底蕴相结合，打造老挝AR智慧文旅平台。我们相信，科技不仅能让旅行更便捷，更能让文化遗产以全新的方式触达每一位旅行者。</p>
+          <p data-i18n="about_p2">随着中老铁路的开通和东盟数字经济的蓬勃发展，老挝正迎来文旅产业的黄金时代。我们的使命是成为连接中国游客与老挝文化的数字桥梁，让每一次旅行都成为一次深度的文化对话。</p>
+        </div>
+        <div class="about-stats fade-in">
+          <div class="about-stat">
+            <div class="icon"><i data-lucide="globe" style="width:24px;height:24px;"></i></div>
+            <div class="number">50<sup>+</sup></div>
+            <div class="label" data-i18n="about_s1">AR景点覆盖</div>
+          </div>
+          <div class="about-stat">
+            <div class="icon"><i data-lucide="users" style="width:24px;height:24px;"></i></div>
+            <div class="number">100K<sup>+</sup></div>
+            <div class="label" data-i18n="about_s2">预期用户</div>
+          </div>
+          <div class="about-stat">
+            <div class="icon"><i data-lucide="landmark" style="width:24px;height:24px;"></i></div>
+            <div class="number">3</div>
+            <div class="label" data-i18n="about_s3">世界遗产</div>
+          </div>
+        </div>
+        <div class="partners fade-in">
+          <h3 data-i18n="partner_title">潜在合作伙伴</h3>
+          <div class="partner-logos">
+            <span class="partner-logo" data-i18n="partner_1">老挝旅游部</span>
+            <span class="partner-logo">UNESCO</span>
+            <span class="partner-logo" data-i18n="partner_3">中老铁路文旅</span>
+            <span class="partner-logo" data-i18n="partner_4">东盟数字经济</span>
+            <span class="partner-logo" data-i18n="partner_5">华为云AR</span>
+            <span class="partner-logo" data-i18n="partner_6">腾讯文旅</span>
+          </div>
+        </div>
+        <div class="contact-card fade-in">
+          <h3 data-i18n="contact_title">投资者联系方式</h3>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="icon"><i data-lucide="mail" style="width:20px;height:20px;"></i></div>
+              <p>2918058304@qq.com</p>
+            </div>
+            <div class="contact-item">
+              <div class="icon"><i data-lucide="phone" style="width:20px;height:20px;"></i></div>
+              <p>+86 134 6784 3123</p>
+            </div>
+            <div class="contact-item">
+              <div class="icon"><i data-lucide="map-pin" style="width:20px;height:20px;"></i></div>
+              <p data-i18n="contact_addr">中国武汉中南民族大学</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== AIGC PAGE ==================== -->
+  <div id="page-aigc" class="page-section">
+    <div class="aigc-bg"></div>
+    <section class="aigc-service">
+      <div class="container" style="padding-top: 20px;">
+        <div class="text-center fade-in">
+          <div class="section-label">AIGC Service</div>
+          <h2 class="section-title" data-i18n="aigc_title">AIGC 风格化创作</h2>
+          <p class="section-desc" data-i18n="aigc_desc">上传或拍摄一张您的旅行照片，一键生成独一无二的老挝手绘风格艺术作品</p>
+        </div>
+
+        <div class="aigc-main-content fade-in">
+          <div class="aigc-upload-panel">
+            <div class="aigc-preview-box" id="aigc-preview-box">
+              <img id="aigc-preview-image" src="" alt="Image preview" style="display:none;">
+              <div class="aigc-preview-placeholder">
+                <i data-lucide="image-down"></i>
+                <p data-i18n="aigc_placeholder">图片预览区</p>
+              </div>
+            </div>
+            <div class="aigc-controls">
+              <input type="file" id="aigc-file-input" accept="image/*" style="display:none;">
+              <button class="aigc-btn" id="aigc-upload-btn"><i data-lucide="upload"></i><span data-i18n="aigc_upload">上传图片</span></button>
+              <button class="aigc-btn" id="aigc-camera-btn"><i data-lucide="camera"></i><span data-i18n="aigc_camera">开启相机</span></button>
+            </div>
+          </div>
+
+          <div class="aigc-arrow-icon">
+            <i data-lucide="arrow-right"></i>
+          </div>
+
+          <div class="aigc-generation-panel">
+            <div class="aigc-result-box">
+              <div class="aigc-result-placeholder" id="aigc-result-placeholder">
+                <i data-lucide="sparkles"></i>
+                <p data-i18n="aigc_result_placeholder">生成结果将显示在此处</p>
+              </div>
+              <div id="aigc-image-container"></div>
+              <div id="aigc-video-container" style="display:none;"></div>
+            </div>
+            <div class="aigc-actions">
+              <div class="aigc-progress-container" id="aigc-progress-container" style="display:none;">
+                <div class="aigc-progress-bar" id="aigc-progress-bar"></div>
+                <span class="aigc-progress-text" id="aigc-progress-text"></span>
+              </div>
+              <div class="aigc-action-buttons" id="aigc-action-buttons">
+                  <button class="aigc-btn primary" id="aigc-generate-image-btn" disabled><i data-lucide="image"></i><span data-i18n="aigc_gen_img">生成图片</span></button>
+                  <button class="aigc-btn" id="aigc-generate-video-btn" disabled><i data-lucide="film"></i><span data-i18n="aigc_gen_vid">生成视频</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== AR SERVICE PAGE ==================== -->
+  <div id="page-ar-service" class="page-section">
+    <section class="ar-service">
+      <div class="container" style="padding-top: 20px;">
+        <div class="text-center fade-in">
+          <div class="section-label">AR Service</div>
+          <h2 class="section-title" data-i18n="arsvc_title">AR智慧导览</h2>
+          <p class="section-desc" data-i18n="arsvc_desc">基于地理位置的AR导览服务，探索老挝的每一个精彩角落</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="ar-filters fade-in">
+          <button class="ar-filter active" onclick="filterPOI('all')" data-i18n="filter_all">全部</button>
+          <button class="ar-filter" onclick="filterPOI('scenic')" data-i18n="filter_scenic">景区</button>
+          <button class="ar-filter" onclick="filterPOI('food')" data-i18n="filter_food">美食</button>
+          <button class="ar-filter" onclick="filterPOI('culture')" data-i18n="filter_culture">文化空间</button>
+        </div>
+
+        <!-- Map -->
+        <div class="ar-map-container fade-in" id="arMap">
+          <img src="./assets/images/vangvieng-landscape.jpg" alt="Laos Map" style="filter: brightness(0.85) saturate(0.8);">
+          
+          <div class="map-poi" data-type="scenic" style="top: 15%; left: 30%;" onclick="showPOI(0)">
+            <div class="poi-marker"><span class="poi-icon"><i data-lucide="camera" style="width:16px;height:16px;"></i></span></div>
+            <span class="poi-label" data-i18n="poi_lpb">琅勃拉邦</span>
+          </div>
+          <div class="map-poi" data-type="scenic" style="top: 40%; left: 50%;" onclick="showPOI(1)">
+            <div class="poi-marker"><span class="poi-icon"><i data-lucide="landmark" style="width:16px;height:16px;"></i></span></div>
+            <span class="poi-label" data-i18n="poi_vte">万象</span>
+          </div>
+          <div class="map-poi" data-type="scenic" style="top: 28%; left: 42%;" onclick="showPOI(2)">
+            <div class="poi-marker"><span class="poi-icon"><i data-lucide="mountain-snow" style="width:16px;height:16px;"></i></span></div>
+            <span class="poi-label" data-i18n="poi_vvg">万荣</span>
+          </div>
+          <div class="map-poi" data-type="culture" style="top: 65%; left: 55%;" onclick="showPOI(3)">
+            <div class="poi-marker"><span class="poi-icon"><i data-lucide="landmark" style="width:16px;height:16px;"></i></span></div>
+            <span class="poi-label" data-i18n="poi_cps">巴松高原</span>
+          </div>
+          <div class="map-poi" data-type="food" style="top: 50%; left: 35%;" onclick="showPOI(4)">
+            <div class="poi-marker"><span class="poi-icon"><i data-lucide="utensils" style="width:16px;height:16px;"></i></span></div>
+            <span class="poi-label" data-i18n="poi_food">美食街</span>
+          </div>
+          <div class="map-poi" data-type="scenic" style="top: 20%; left: 60%;" onclick="showPOI(5)">
+            <div class="poi-marker"><span class="poi-icon"><i data-lucide="droplets" style="width:16px;height:16px;"></i></span></div>
+            <span class="poi-label" data-i18n="poi_falls">光西瀑布</span>
+          </div>
+
+          <div class="poi-info-card" id="poiCard">
+            <button class="close-btn" onclick="closePOI()">×</button>
+            <button class="fav-btn poi-fav-btn" id="poiFavBtn" type="button" aria-label="收藏" data-fav-id="" data-fav-name-zh="" data-fav-name-en="" onclick="toggleFavoriteFromEl(this, event); return false;">
+              <i data-lucide="heart" style="width:16px;height:16px;"></i>
+            </button>
+            <div class="card-img"><img id="poiImg" src="" alt="POI"></div>
+            <div class="card-body">
+              <h4 id="poiName"></h4>
+              <p id="poiAdventure" class="poi-adventure"></p>
+              <p id="poiDesc"></p>
+              <div class="ar-highlight">
+                <i data-lucide="scan" style="width:16px;height:16px;"></i>
+                <span id="poiAR" data-i18n="poi_ar_hint">AR互动: 扫描解锁历史故事</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AR Camera -->
+        <div class="ar-camera-section fade-in">
+          <div class="ar-btn-container">
+            <button class="ar-launch-btn" onclick="launchAR()" data-i18n="ar_launch"><i data-lucide="scan" style="width:22px;height:22px;"></i> 启动AR相机</button>
+          </div>
+          <div class="ar-camera-view" id="arCameraView">
+            <video id="arVideo" autoplay playsinline muted></video>
+            <div class="ar-camera-overlay">
+              <div class="ar-crosshair"></div>
+              <p class="ar-camera-hint" data-i18n="ar_hint">将相机对准景点或图片以识别</p>
+            </div>
+            <button class="ar-close-btn" onclick="closeAR()">×</button>
+            <div class="ar-model-container">
+              <!--
+                AR 模型替换指南:
+                1. 在 assets/models/ 目录下, 替换为您自己的 .glb 格式的3D模型文件。
+                2. 修改下方 <model-viewer> 的 src 属性, 指向您的新模型文件路径 (例如: src="./assets/models/your-model.glb")。
+                3. poster 属性是模型的封面图, 您也可以替换为您自己的图片。
+                4. alt 属性是模型的描述, 请修改为您的模型名称。
+              -->
+              <model-viewer
+                src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+                poster="./assets/images/laos-coffee.jpg"
+                alt="Laos Xylophone - placeholder model"
+                ar
+                ar-modes="webxr scene-viewer quick-look"
+                camera-controls
+                shadow-intensity="1"
+                autoplay
+                style="width: 100%; height: 400px; border-radius: var(--radius-lg);">
+                <div class="ar-prompt" slot="ar-button">
+                  <i data-lucide="smartphone"></i> 在您的空间中查看 (View in your space)
+                </div>
+              </model-viewer>
+              <div class="ar-model-info">
+                <h4 data-i18n="ar_model_title">老挝木琴 (占位模型)</h4>
+                <p data-i18n="ar_model_desc">这是一个占位模型，用于演示AR功能。您可以在手机上点击右上角的AR图标，将其放置在您的真实环境中。我们正在寻找更合适的老挝文化模型来替换它。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Immersive Preview -->
+        <div class="immersive-section fade-in">
+          <h3 data-i18n="imm_title">沉浸式预览</h3>
+          <p data-i18n="imm_desc">点击下方卡片，体验万荣三大标志性景点的沉浸式视频</p>
+          <div class="immersive-grid">
+            <div class="immersive-card" onclick="playVideo('lagoon')">
+              <img src="./assets/images/blue-lagoon.jpg" alt="Blue Lagoon" loading="lazy">
+              <div class="play-btn">▶</div>
+              <div class="card-label" data-i18n="imm_lagoon">蓝色泻湖</div>
+            </div>
+            <div class="immersive-card" onclick="playVideo('cave')">
+              <img src="./assets/images/cave-lagoon.jpg" alt="Cave" loading="lazy">
+              <div class="play-btn">▶</div>
+              <div class="card-label" data-i18n="imm_cave">溶洞探险</div>
+            </div>
+            <div class="immersive-card" onclick="playVideo('balloon')">
+              <img src="./assets/images/vangvieng-balloons.jpg" alt="Hot Air Balloon" loading="lazy">
+              <div class="play-btn">▶</div>
+              <div class="card-label" data-i18n="imm_balloon">热气球飞行</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Adventure Quiz Modal -->
+  <div class="guide-modal adventure-quiz-modal" id="adventureQuizModal">
+    <div class="guide-modal-content adventure-quiz-content">
+      <button class="close-btn" onclick="closeAdventureQuiz()">×</button>
+      <h2 id="advQuizModalTitle" data-i18n="adv_quiz_title">测测你的冒险指数</h2>
+      <div class="adv-quiz-questions" id="advQuizQuestions"></div>
+      <button class="adv-quiz-submit" id="advQuizSubmit" onclick="submitAdventureQuiz()" style="display:none;" data-i18n="adv_quiz_submit">查看结果</button>
+    </div>
+  </div>
+
+  <!-- Video Modal -->
+  <div class="video-modal" id="videoModal">
+    <button class="close-modal" onclick="closeVideo()">×</button>
+    <video id="modalVideo" controls></video>
+  </div>
+
+  <!-- Guide Modal -->
+  <div class="guide-modal" id="guideModal">
+    <div class="guide-modal-content">
+      <button class="close-btn" onclick="closeGuideModal()">×</button>
+      <h2 id="guideModalTitle"></h2>
+      <div id="guideModalBody"></div>
+    </div>
+  </div>
+
+  <!-- WeChat QR Modal -->
+  <div class="guide-modal wechat-modal" id="wechatModal">
+    <div class="guide-modal-content wechat-modal-content">
+      <button class="close-btn" onclick="closeWeChatModal()">×</button>
+      <div class="wechat-modal-main">
+        <div class="wechat-modal-text">
+          <h2 id="wechatTitle" data-i18n="wechat_title">想了解更多？扫码添加「探索老挝AR」微信顾问</h2>
+          <p id="wechatDetail" class="wechat-detail"></p>
+          <p class="wechat-desc" data-i18n="wechat_desc">
+            在微信中获取更详细的目的地玩法解析、行程规划建议和AR体验说明。
+          </p>
+        </div>
+        <div class="wechat-modal-qr">
+          <div class="wechat-qr-label" data-i18n="wechat_scan_label">微信扫码添加顾问</div>
+          <div class="wechat-qr-img-wrap">
+            <img src="./assets/images/wechat-qr.png" alt="WeChat QR" class="wechat-qr-img">
+          </div>
+          <p class="wechat-steps" data-i18n="wechat_steps">
+            长按识别或保存二维码，在微信中添加好友，并备注「老挝AR+目的地/行程名称」。
+          </p>
+        </div>
+      </div>
+      <div class="wechat-modal-footer">
+        <p data-i18n="wechat_tip">
+          我们会为您发送详细PDF行程、预算清单、签证与机酒参考，并提供一对一咨询建议。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Camera Modal -->
+  <div class="guide-modal camera-modal" id="cameraModal">
+    <div class="guide-modal-content camera-modal-content">
+      <button class="close-btn" onclick="closeCameraModal()">×</button>
+      <video id="camera-video" autoplay playsinline></video>
+      <canvas id="camera-canvas" style="display:none;"></canvas>
+      <button class="camera-capture-btn" id="camera-capture-btn"><i data-lucide="camera"></i></button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon">
+              <img class="footer-logo-img" src="./assets/images/logo.png" alt="Explore Laos AR Logo" loading="lazy">
+            </div>
+            <div>
+              <span class="logo-text" data-i18n="logo_cn">探索老挝 AR</span>
+              <span class="logo-sub">Explore Laos AR</span>
+            </div>
+          </div>
+          <p data-i18n="footer_brand_desc">东南亚的AR智慧文旅平台，用增强现实技术连接千年文明与现代旅行。</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_links">快速链接</h4>
+          <ul>
+            <li><a href="#" onclick="scrollToSection('destinations')" data-i18n="nav_dest">热门目的地</a></li>
+            <li><a href="#" onclick="scrollToSection('itinerary')" data-i18n="nav_itin">精选行程推荐</a></li>
+            <li><a href="#" onclick="scrollToSection('guides')" data-i18n="footer_guides">攻略资讯</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_services">服务</h4>
+          <ul>
+            <li><a href="#" onclick="openWeChatModalFromElement(this, 'service'); return false;" data-service-key="ticket" data-i18n="svc_ticket">景区门票</a></li>
+            <li><a href="#" onclick="openWeChatModalFromElement(this, 'service'); return false;" data-service-key="hotel" data-i18n="svc_hotel">酒店住宿</a></li>
+            <li><a href="#" onclick="openWeChatModalFromElement(this, 'service'); return false;" data-service-key="guide" data-i18n="svc_guide">导游导览</a></li>
+            <li><a href="#" onclick="openWeChatModalFromElement(this, 'service'); return false;" data-service-key="souvenir" data-i18n="svc_souvenir">文创特产</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-contact">
+          <h4 data-i18n="footer_contact">联系我们</h4>
+          <p>2918058304@qq.com</p>
+          <p>+86 134 6784 3123</p>
+          <p data-i18n="contact_addr">中国武汉中南民族大学</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 探索老挝 AR. All rights reserved.</p>
+        <div class="social-links">
+          <a class="social-link" href="#">微</a>
+          <a class="social-link" href="#">抖</a>
+          <a class="social-link" href="#">小</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script src="./assets/js/i18n.js"></script>
+  <script src="./assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
