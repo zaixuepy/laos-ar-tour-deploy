@@ -20,8 +20,8 @@ app.use(compression({
   }
 }));
 
-// 硅基流动 API 配置
-const SILICONFLOW_API_KEY = 'sk-zztnycbtfhmbqtvjbionnvqygfiozroateclmbxjmnupibwc';
+// 硅基流动 API 配置（通过环境变量 SILICONFLOW_API_KEY 注入，勿硬编码密钥）
+const SILICONFLOW_API_KEY = process.env.SILICONFLOW_API_KEY || '';
 const SILICONFLOW_BASE_URL = 'https://api.siliconflow.cn/v1';
 
 // 内置提示词：老挝风格，手绘/动漫风，无宗教元素
